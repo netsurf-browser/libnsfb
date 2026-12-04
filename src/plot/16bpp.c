@@ -63,8 +63,11 @@ static bool fill(nsfb_t *nsfb, nsfb_bbox_t *rect, nsfb_colour_t c)
 
         pvid16 = get_xy_loc(nsfb, rect->x0, rect->y0);
 
-        if (((rect->x0 & 1) == 0) && ((width & 1) == 0)) {
-                /* aligned to 32bit value and width is even */
+        if (((rect->x0 & 1) == 0) && ((width & 1) == 0) &&
+            ((nsfb->linelen & 3) == 0)) {
+                /* aligned to 32bit value, width is even and each line
+                 * is a whole number of 32bit values
+                 */
                 width = width >> 1;
                 llen = (nsfb->linelen >> 2) - width;
                 ent32 = ent16 | (ent16 << 16);
